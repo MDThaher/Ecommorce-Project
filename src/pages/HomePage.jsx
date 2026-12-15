@@ -1,8 +1,18 @@
 import { Header } from "../components/Header";
-import { products } from "../../starting-code/data/products.js";
 import "./HomePage.css";
+import axios from "axios";
+import { useEffect, useState } from "react";
 
 export function HomePage() {
+
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    axios.get("http://localhost:8080/products").then((res) => {
+      setProducts(res.data);
+    });
+  }, []);
+
   return (
     <>
       <title>Ecommerce Project</title>
@@ -23,13 +33,18 @@ export function HomePage() {
                 </div>
 
                 <div className="product-rating-container">
-                  <img className="product-rating-stars" src={`images/ratings/rating-${m.rating.stars * 10}.png`} />
+                  <img
+                    className="product-rating-stars"
+                    src={`images/ratings/rating-${m.rating.stars * 10}.png`}
+                  />
                   <div className="product-rating-count link-primary">
                     {m.rating.count}
                   </div>
                 </div>
 
-                <div className="product-price">${(m.priceCents / 100).toFixed(2)}</div>
+                <div className="product-price">
+                  ${(m.priceCents / 100).toFixed(2)}
+                </div>
 
                 <div className="product-quantity-container">
                   <select>
