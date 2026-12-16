@@ -1,4 +1,5 @@
 import { Header } from "../components/Header";
+import { centsToDollar } from "../utils/money";
 import "./HomePage.css";
 import axios from "axios";
 import { useEffect, useState } from "react";
@@ -44,7 +45,7 @@ export function HomePage(prop) {
                 </div>
 
                 <div className="product-price">
-                  ${(m.priceCents / 100).toFixed(2)}
+                  {centsToDollar(m.priceCents)}
                 </div>
 
                 <div className="product-quantity-container">

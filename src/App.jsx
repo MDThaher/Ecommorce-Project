@@ -12,7 +12,7 @@ function App() {
   const [cart, setCart] = useState([]);
 
   useEffect(() => {
-    axios.get("http://localhost:8080/cartitems").then((res) => {
+    axios.get("http://localhost:8080/cartitems/details").then((res) => {
       setCart(res.data);
     });
   }, []);
