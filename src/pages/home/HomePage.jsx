@@ -1,5 +1,5 @@
-import { Header } from "../components/Header";
-import { centsToDollar } from "../utils/money";
+import { Header } from '../../components/Header';
+import { centsToDollar } from "../../utils/money";
 import "./HomePage.css";
 import axios from "axios";
 import { useEffect, useState } from "react";
@@ -10,9 +10,12 @@ export function HomePage(prop) {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    axios.get("http://localhost:8080/products").then((res) => {
-      setProducts(res.data);
-    });
+
+    const prodcuts = async () => {
+      const response = await axios.get("http://localhost:8080/products");
+      setProducts(response.data);
+    }
+    prodcuts();
   }, []);
 
   return (
