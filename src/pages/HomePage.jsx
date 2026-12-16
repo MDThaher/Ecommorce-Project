@@ -3,8 +3,9 @@ import "./HomePage.css";
 import axios from "axios";
 import { useEffect, useState } from "react";
 
-export function HomePage() {
+export function HomePage(prop) {
 
+  const {cart} = prop;
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
@@ -17,7 +18,7 @@ export function HomePage() {
     <>
       <title>Ecommerce Project</title>
 
-      <Header />
+      <Header cart={cart}/>
 
       <div className="home-page">
         <div className="products-grid">
